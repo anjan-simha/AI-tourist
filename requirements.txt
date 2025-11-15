@@ -1,0 +1,12 @@
+kivy
+kivymd
+pyrebase4
+requests
+SpeechRecognition
+vosk
+gTTS
+pyttsx3
+tensorflow
+geopy
+wikipedia
+transformers

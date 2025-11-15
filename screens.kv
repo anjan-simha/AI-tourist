@@ -1,0 +1,371 @@
+#:kivy 2.3.0
+#:import MDNavigationLayout kivymd.uix.navigationdrawer.MDNavigationLayout
+#:import MDNavigationDrawer kivymd.uix.navigationdrawer.MDNavigationDrawer
+#:import NavigationDrawerHeader kivymd.uix.navigationdrawer.MDNavigationDrawerHeader
+#:import NavigationDrawerIconButton kivymd.uix.navigationdrawer.MDNavigationDrawerItem
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDRectangleFlatButton kivymd.uix.button.MDRectangleFlatButton
+#:import MDTextField kivymd.uix.textfield.MDTextField
+#:import MDSpinner kivymd.uix.spinner.MDSpinner
+#:import MDSwitch kivymd.uix.selectioncontrol.MDSwitch
+#:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import MDGridLayout kivymd.uix.gridlayout.MDGridLayout
+#:import MDCard kivymd.uix.card.MDCard
+#:import MDList kivymd.uix.list.MDList
+#:import OneLineListItem kivymd.uix.list.OneLineListItem
+#:import MDSpinner kivymd.uix.spinner.MDSpinner
+#:import MDDropdownMenu kivymd.uix.menu.MDDropdownMenu
+
+# --- Login Screen ---
+<LoginScreen>:
+    name: 'login'
+    email_input: email_field
+    password_input: password_field
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(48)
+        spacing: dp(20)
+        
+        MDLabel:
+            text: "AI Guide Login"
+            halign: 'center'
+            font_style: 'H4'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDTextField:
+            id: email_field
+            hint_text: "Email"
+            mode: "rectangle"
+            icon_right: "email"
+            size_hint_x: 0.8
+            pos_hint: {'center_x': 0.5}
+
+        MDTextField:
+            id: password_field
+            hint_text: "Password"
+            mode: "rectangle"
+            icon_right: "lock"
+            password: True
+            size_hint_x: 0.8
+            pos_hint: {'center_x': 0.5}
+
+        MDRectangleFlatButton:
+            text: "LOGIN"
+            pos_hint: {'center_x': 0.5}
+            on_release: root.login()
+
+        MDFlatButton:
+            text: "Don't have an account? Sign Up"
+            pos_hint: {'center_x': 0.5}
+            on_release: app.root.current = 'signup'
+
+# --- Signup Screen ---
+<SignupScreen>:
+    name: 'signup'
+    email_input: email_field
+    password_input: password_field
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(48)
+        spacing: dp(20)
+        
+        MDLabel:
+            text: "AI Guide Sign Up"
+            halign: 'center'
+            font_style: 'H4'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDTextField:
+            id: email_field
+            hint_text: "Email"
+            mode: "rectangle"
+            icon_right: "email"
+            size_hint_x: 0.8
+            pos_hint: {'center_x': 0.5}
+
+        MDTextField:
+            id: password_field
+            hint_text: "Password"
+            mode: "rectangle"
+            icon_right: "lock"
+            password: True
+            size_hint_x: 0.8
+            pos_hint: {'center_x': 0.5}
+
+        MDRectangleFlatButton:
+            text: "SIGN UP"
+            pos_hint: {'center_x': 0.5}
+            on_release: root.signup()
+
+        MDFlatButton:
+            text: "Already have an account? Login"
+            pos_hint: {'center_x': 0.5}
+            on_release: app.root.current = 'login'
+
+# --- Dashboard Screen (Home) ---
+<DashboardScreen>:
+    name: 'dashboard'
+    
+    MDNavigationLayout:
+        ScreenManager:
+            id: screen_manager
+            
+            MDScreen:
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    
+                    MDTopAppBar:
+                        title: "AI Guide Dashboard"
+                        elevation: 10
+                        left_action_items: [['menu', lambda x: nav_drawer.set_state("open")]]
+                        right_action_items: [['cog', lambda x: app.go_to_screen('preferences')]]
+
+                    MDBoxLayout:
+                        orientation: 'vertical'
+                        padding: dp(24)
+                        spacing: dp(30)
+                        
+                        MDLabel:
+                            text: "Select Input Method"
+                            halign: 'center'
+                            font_style: 'H5'
+                            size_hint_y: None
+                            height: self.texture_size[1]
+
+                        MDGridLayout:
+                            cols: 2
+                            spacing: dp(20)
+                            padding: dp(10)
+                            size_hint_y: None
+                            height: dp(200)
+
+                            MDRectangleFlatButton:
+                                text: "Text Input"
+                                icon: "text-box"
+                                on_release: root.trigger_text_input()
+                                size_hint: (1, 1)
+
+                            MDRectangleFlatButton:
+                                text: "Voice Input"
+                                icon: "microphone"
+                                on_release: root.trigger_voice_input()
+                                size_hint: (1, 1)
+
+                            MDRectangleFlatButton:
+                                text: "Camera Scan"
+                                icon: "camera"
+                                on_release: root.trigger_camera_scan()
+                                size_hint: (1, 1)
+
+                            MDRectangleFlatButton:
+                                text: "GPS Location"
+                                icon: "map-marker"
+                                on_release: root.trigger_gps_location()
+                                size_hint: (1, 1)
+                                
+        MDNavigationDrawer:
+            id: nav_drawer
+            
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: dp(8)
+                spacing: dp(8)
+                
+                MDNavigationDrawerHeader:
+                    title: "AI Guide"
+                    text: "Welcome, User!"
+                    source: "assets/icon.png" # Placeholder for an icon
+                    size_hint_y: None
+                    height: dp(150)
+                
+                MDList:
+                    OneLineListItem:
+                        text: "Home"
+                        on_release:
+                            app.go_to_screen('dashboard')
+                            nav_drawer.set_state("close")
+                    
+                    OneLineListItem:
+                        text: "Preferences"
+                        on_release:
+                            app.go_to_screen('preferences')
+                            nav_drawer.set_state("close")
+
+                    OneLineListItem:
+                        text: "Trip Optimization"
+                        on_release:
+                            app.go_to_screen('trip_optimization')
+                            nav_drawer.set_state("close")
+
+                    OneLineListItem:
+                        text: "Logout"
+                        on_release: 
+                            app.logout()
+                            nav_drawer.set_state("close")
+
+# --- Preference Screen ---
+<PreferenceScreen>:
+    name: 'preferences'
+    home_address_input: home_address_field
+    subtitles_toggle: subtitles_switch
+    language_label: language_label_clickable
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "User Preferences"
+            elevation: 10
+            left_action_items: [['arrow-left', lambda x: app.go_to_screen('dashboard')]]
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(24)
+            spacing: dp(20)
+            size_hint_y: None
+            height: self.minimum_height
+            
+            MDTextField:
+                id: home_address_field
+                hint_text: "Home Address (for optimization)"
+                mode: "rectangle"
+                icon_right: "home-map-marker"
+                size_hint_x: 0.9
+                pos_hint: {'center_x': 0.5}
+
+            MDBoxLayout:
+                orientation: 'horizontal'
+                size_hint_x: 0.9
+                pos_hint: {'center_x': 0.5}
+                height: dp(48)
+                size_hint_y: None
+                
+                MDLabel:
+                    text: "Enable Subtitles (Text Output)"
+                    halign: 'left'
+                    valign: 'center'
+                
+                MDSwitch:
+                    id: subtitles_switch
+                    size_hint_x: None
+                    width: dp(50)
+                    active: True
+
+            MDBoxLayout:
+                orientation: 'horizontal'
+                size_hint_x: 0.9
+                pos_hint: {'center_x': 0.5}
+                height: dp(48)
+                size_hint_y: None
+                
+                MDLabel:
+                    text: "Preferred Language for Voice Guide"
+                    halign: 'left'
+                    valign: 'center'
+                
+                MDRectangleFlatButton:
+                    id: language_label_clickable
+                    text: "English" # Default display value
+                    halign: 'center'
+                    size_hint_x: 0.3
+                    on_release: root.show_language_menu(self)
+                    theme_text_color: "Primary"
+                    text_color: self.theme_cls.primary_color
+                    line_color: (0, 0, 0, 0) # Make the border invisible
+                    md_bg_color: (0, 0, 0, 0) # Make the background transparent
+
+            MDRectangleFlatButton:
+                text: "SAVE PREFERENCES"
+                pos_hint: {'center_x': 0.5}
+                on_release: root.save_preferences()
+
+# --- AI Guide/Details Screen ---
+<AIGuideScreen>:
+    name: 'ai_guide'
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "AI Guide Details"
+            elevation: 10
+            left_action_items: [['arrow-left', lambda x: app.go_to_screen('dashboard')]]
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(24)
+            spacing: dp(20)
+            
+            MDLabel:
+                text: "Detected Landmark: [Landmark Name]"
+                halign: 'center'
+                font_style: 'H5'
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            MDCard:
+                orientation: 'vertical'
+                padding: dp(10)
+                spacing: dp(10)
+                size_hint: (1, 0.7)
+                
+                MDLabel:
+                    text: root.summary_text
+                    halign: 'left'
+                    valign: 'top'
+                    size_hint_y: 1
+                    text_size: self.width, None
+                    
+            MDRectangleFlatButton:
+                text: "Play Vocal Output"
+                icon: "volume-high"
+                pos_hint: {'center_x': 0.5}
+                on_release: root.play_vocal_output()
+
+# --- Trip Optimization Screen ---
+<TripOptimizationScreen>:
+    name: 'trip_optimization'
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Trip Optimization"
+            elevation: 10
+            left_action_items: [['arrow-left', lambda x: app.go_to_screen('dashboard')]]
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(24)
+            spacing: dp(20)
+            
+            MDLabel:
+                text: "Suggested Nearby Places"
+                halign: 'center'
+                font_style: 'H5'
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            MDCard:
+                orientation: 'vertical'
+                padding: dp(10)
+                spacing: dp(10)
+                size_hint: (1, 0.8)
+                
+                MDLabel:
+                    text: root.suggestions_text
+                    halign: 'left'
+                    valign: 'top'
+                    size_hint_y: 1
+                    text_size: self.width, None
+                    
+            MDRectangleFlatButton:
+                text: "Recalculate"
+                icon: "refresh"
+                pos_hint: {'center_x': 0.5}
+                on_release: root.recalculate_suggestions()
